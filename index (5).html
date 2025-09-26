@@ -1,0 +1,895 @@
+home.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beach Precautions - Home</title>
+  <style>
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Header Styles */
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.header h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+.header p {
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+/* Search and Filter Section */
+.search-section {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 15px;
+  padding: 20px;
+  background: white;
+  margin: 0 20px 30px 20px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  align-items: end;
+}
+
+.search-container input,
+.filter-container select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  margin: 0;
+}
+
+.search-container input:focus,
+.filter-container select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+}
+
+.search-button-container button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.search-button-container button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Statistics Section */
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 0 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  color: #666;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Results Info */
+.results-info {
+  padding: 0 20px;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  color: #555;
+  font-weight: 500;
+}
+
+/* Gallery Styles */
+.gallery {
+  padding: 0 20px;
+  margin-bottom: 40px;
+}
+
+.state-section {
+  background: white;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.state-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 25px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.state-header h3 {
+  font-size: 1.8rem;
+  margin: 0;
+  flex: 1;
+}
+
+.beach-count {
+  background: rgba(255,255,255,0.2);
+  padding: 8px 15px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 30px;
+}
+
+.card {
+  background: #f8f9fa;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  border: 1px solid #e9ecef;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.card-content h4 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.beach-info {
+  margin-bottom: 20px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.info-label {
+  font-weight: 500;
+  color: #6c757d;
+}
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Safety Badges */
+.safety-high {
+  background: #d4edda;
+  color: #155724;
+}
+
+.safety-medium {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.safety-low {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Crowd Badges */
+.crowd-low {
+  background: #cce7ff;
+  color: #0056b3;
+}
+
+.crowd-medium {
+  background: #e7ccff;
+  color: #6a0d83;
+}
+
+.crowd-high {
+  background: #ffccf2;
+  color: #8b0072;
+}
+
+.crowd-very-high {
+  background: #ffccd5;
+  color: #8b0020;
+}
+
+.details-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: none;
+  margin: 0;
+}
+
+.details-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* No Results */
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.no-results h3 {
+  font-size: 2rem;
+  color: #6c757d;
+  margin-bottom: 15px;
+}
+
+.no-results p {
+  color: #6c757d;
+  margin-bottom: 25px;
+  font-size: 1.1rem;
+}
+
+.clear-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.clear-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Safety Tips Section */
+.safety-section {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+  color: white;
+  padding: 40px 20px;
+  margin: 40px 20px 0 20px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.safety-section h3 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.safety-tips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.tip-card h4 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.tip-card p {
+  font-size: 1rem;
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+/* Logout Section */
+.logout-section {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.logout-btn {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.logout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+}
+
+/* Links */
+a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+  
+  .header h2 {
+    font-size: 1.3rem;
+  }
+  
+  .search-section {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin: 0 10px 20px 10px;
+  }
+  
+  .stats-section {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    padding: 0 10px;
+    gap: 15px;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+  
+  .gallery {
+    padding: 0 10px;
+  }
+  
+  .state-grid {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 15px;
+  }
+  
+  .state-header {
+    padding: 20px;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  
+  .state-header h3 {
+    font-size: 1.5rem;
+  }
+  
+  .safety-tips {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .safety-section {
+    margin: 40px 10px 0 10px;
+    padding: 30px 15px;
+  }
+  
+  .safety-section h3 {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 30px 15px;
+  }
+  
+  .header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .card img {
+    height: 160px;
+  }
+  
+  .card-content {
+    padding: 15px;
+  }
+  
+  .card-content h4 {
+    font-size: 1.1rem;
+  }
+  
+  .stat-card {
+    padding: 20px 15px;
+  }
+  
+  .stat-number {
+    font-size: 1.8rem;
+  }
+}
+
+/* Loading Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.state-section {
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Scroll Behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus Styles for Accessibility */
+button:focus,
+input:focus,
+select:focus {
+  outline: 3px solid rgba(102, 126, 234, 0.5);
+  outline-offset: 2px;
+}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>🏖️ Beach Precautions</h1>
+    <h2 id="welcomeMessage">Welcome!</h2>
+    <p>Explore beautiful beaches across India with safety information</p>
+  </header>
+
+  <!-- Search and Filter Section -->
+  <div class="search-section">
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Search beaches or states...">
+    </div>
+    <div class="filter-container">
+      <select id="stateFilter">
+        <option value="">All States</option>
+        <option value="Andhra Pradesh">Andhra Pradesh</option>
+        <option value="Tamil Nadu">Tamil Nadu</option>
+        <option value="Kerala">Kerala</option>
+        <option value="Goa">Goa</option>
+        <option value="Maharashtra">Maharashtra</option>
+      </select>
+    </div>
+    <div class="search-button-container">
+      <button id="searchButton" type="button">Search</button>
+    </div>
+  </div>
+
+  <!-- Statistics Section -->
+  <div class="stats-section">
+    <div class="stat-card">
+      <div class="stat-number" id="totalBeaches">26</div>
+      <div class="stat-label">Total Beaches</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">5</div>
+      <div class="stat-label">States Covered</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="filteredCount">26</div>
+      <div class="stat-label">Showing</div>
+    </div>
+  </div>
+
+  <!-- Results Summary -->
+  <div id="resultsInfo" class="results-info">
+    Showing all beaches across India
+  </div>
+
+  <!-- Beach Gallery -->
+  <div id="beachGallery" class="gallery"></div>
+
+  <!-- Safety Tips Section -->
+  <div class="safety-section">
+    <h3>🛡️ Essential Beach Safety Tips</h3>
+    <div class="safety-tips">
+      <div class="tip-card">
+        <h4>Before You Go</h4>
+        <p>Check weather conditions, tide timings, and local warnings</p>
+      </div>
+      <div class="tip-card">
+        <h4>At the Beach</h4>
+        <p>Stay within designated areas and follow lifeguard instructions</p>
+      </div>
+      <div class="tip-card">
+        <h4>Emergency</h4>
+        <p>Know emergency contact numbers and nearest medical facilities</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="logout-section">
+    <button onclick="logout()" class="logout-btn">Logout</button>
+  </div>
+
+<script>
+// Sample data for demonstration
+const beaches = [
+  // Andhra Pradesh
+  { 
+    state: "Andhra Pradesh", 
+    name: "Rama Krishna Beach", 
+    safety: "High", 
+    crowd: "High",
+    img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Andhra Pradesh", 
+    name: "Uppada Beach", 
+    safety: "Medium", 
+    crowd: "Low",
+    img: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Andhra Pradesh", 
+    name: "Suryalanka Beach", 
+    safety: "High", 
+    crowd: "Medium",
+    img: "https://images.unsplash.com/photo-1516815231560-8f41ec531527?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Andhra Pradesh", 
+    name: "Baruva Beach", 
+    safety: "Medium", 
+    crowd: "Low",
+    img: "https://images.unsplash.com/photo-1573160813333-9d35bc4c8de4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Andhra Pradesh", 
+    name: "Krishnapatnam Beach", 
+    safety: "Medium", 
+    crowd: "Low",
+    img: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+
+  // Tamil Nadu
+  { 
+    state: "Tamil Nadu", 
+    name: "Marina Beach", 
+    safety: "Medium", 
+    crowd: "Very High",
+    img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Tamil Nadu", 
+    name: "Elliots Beach", 
+    safety: "High", 
+    crowd: "High",
+    img: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Tamil Nadu", 
+    name: "Golden Beach", 
+    safety: "High", 
+    crowd: "Medium",
+    img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Tamil Nadu", 
+    name: "Thiruvanmiyur Beach", 
+    safety: "Medium", 
+    crowd: "Medium",
+    img: "https://images.unsplash.com/photo-1573160813333-9d35bc4c8de4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Tamil Nadu", 
+    name: "Covelong Beach", 
+    safety: "High", 
+    crowd: "Low",
+    img: "https://images.unsplash.com/photo-1516815231560-8f41ec531527?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+
+  // Kerala
+  { 
+    state: "Kerala", 
+    name: "Kovalam Beach", 
+    safety: "High", 
+    crowd: "High",
+    img: "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Kerala", 
+    name: "Varkala Beach", 
+    safety: "High", 
+    crowd: "High",
+    img: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Kerala", 
+    name: "Bekal Beach", 
+    safety: "Medium", 
+    crowd: "Medium",
+    img: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Kerala", 
+    name: "Alappuzha Beach", 
+    safety: "High", 
+    crowd: "Medium",
+    img: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Kerala", 
+    name: "Cherai Beach", 
+    safety: "High", 
+    crowd: "Medium",
+    img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Kerala", 
+    name: "Marari Beach", 
+    safety: "High", 
+    crowd: "Low",
+    img: "https://images.unsplash.com/photo-1573160813333-9d35bc4c8de4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+
+  // Goa
+  { 
+    state: "Goa", 
+    name: "Baga Beach", 
+    safety: "High", 
+    crowd: "Very High",
+    img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Goa", 
+    name: "Calangute Beach", 
+    safety: "High", 
+    crowd: "Very High",
+    img: "https://images.unsplash.com/photo-1516815231560-8f41ec531527?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Goa", 
+    name: "Anjuna Beach", 
+    safety: "Medium", 
+    crowd: "High",
+    img: "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Goa", 
+    name: "Vagator Beach", 
+    safety: "Medium", 
+    crowd: "High",
+    img: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Goa", 
+    name: "Candolim Beach", 
+    safety: "High", 
+    crowd: "High",
+    img: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+
+  // Maharashtra
+  { 
+    state: "Maharashtra", 
+    name: "Alibaug Beach", 
+    safety: "Medium", 
+    crowd: "High",
+    img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Maharashtra", 
+    name: "Juhu Beach", 
+    safety: "Medium", 
+    crowd: "Very High",
+    img: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Maharashtra", 
+    name: "Ganapatipule Beach", 
+    safety: "High", 
+    crowd: "Medium",
+    img: "https://images.unsplash.com/photo-1573160813333-9d35bc4c8de4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Maharashtra", 
+    name: "Kashid Beach", 
+    safety: "High", 
+    crowd: "Medium",
+    img: "https://images.unsplash.com/photo-1516815231560-8f41ec531527?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  },
+  { 
+    state: "Maharashtra", 
+    name: "Harihareshwar Beach", 
+    safety: "Medium", 
+    crowd: "Low",
+    img: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+  }
+];
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Set welcome message
+  document.getElementById("welcomeMessage").innerText = "Welcome, User! 🎉";
+
+  let currentFilter = {
+    search: "",
+    state: ""
+  };
+
+  function getSafetyColor(safety) {
+    switch (safety.toLowerCase()) {
+      case 'high': return 'safety-high';
+      case 'medium': return 'safety-medium';
+      case 'low': return 'safety-low';
+      default: return 'safety-medium';
+    }
+  }
+
+  function getCrowdColor(crowd) {
+    switch (crowd.toLowerCase()) {
+      case 'low': return 'crowd-low';
+      case 'medium': return 'crowd-medium';
+      case 'high': return 'crowd-high';
+      case 'very high': return 'crowd-very-high';
+      default: return 'crowd-medium';
+    }
+  }
+
+  function displayBeaches(filterSearch = "", filterState = "") {
+    const gallery = document.getElementById("beachGallery");
+    const resultsInfo = document.getElementById("resultsInfo");
+    const filteredCount = document.getElementById("filteredCount");
+    
+    gallery.innerHTML = "";
+
+    let filteredBeaches = beaches.filter((b) => {
+      const matchesSearch = b.name.toLowerCase().includes(filterSearch.toLowerCase()) ||
+                           b.state.toLowerCase().includes(filterSearch.toLowerCase());
+      const matchesState = !filterState || b.state === filterState;
+      return matchesSearch && matchesState;
+    });
+
+    // Update results info
+    let infoText = `Showing ${filteredBeaches.length} beaches`;
+    if (filterState) {
+      infoText += ` in ${filterState}`;
+    }
+    if (filterSearch) {
+      infoText += ` matching "${filterSearch}"`;
+    }
+    resultsInfo.innerText = infoText;
+    filteredCount.innerText = filteredBeaches.length;
+
+    if (filteredBeaches.length === 0) {
+      gallery.innerHTML = `
+        <div class="no-results">
+          <h3>🌊 No beaches found</h3>
+          <p>Try adjusting your search terms or selecting a different state.</p>
+          <button onclick="clearFilters()" class="clear-btn">Clear Filters</button>
+        </div>
+      `;
+      return;
+    }
+
+    // Group beaches by state
+    const groupedBeaches = filteredBeaches.reduce((acc, beach) => {
+      if (!acc[beach.state]) {
+        acc[beach.state] = [];
+      }
+      acc[beach.state].push(beach);
+      return acc;
+    }, {});
+
+    // Display beaches grouped by state
+    Object.keys(groupedBeaches).forEach(stateName => {
+      const stateSection = document.createElement("div");
+      stateSection.classList.add("state-section");
+      
+      const stateHeader = document.createElement("div");
+      stateHeader.classList.add("state-header");
+      stateHeader.innerHTML = `
+        <h3>📍 ${stateName}</h3>
+        <span class="beach-count">${groupedBeaches[stateName].length} beaches</span>
+      `;
+      stateSection.appendChild(stateHeader);
+
+      const stateGrid = document.createElement
